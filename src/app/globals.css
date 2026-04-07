@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f6f7fb;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --muted: #eef2ff;
+  --muted-foreground: #475569;
+  --border: #e2e8f0;
+  --primary: #0d9488;
+  --primary-foreground: #f8fafc;
+  --secondary: #ffffff;
+  --secondary-foreground: #0f172a;
+  --ring: #14b8a6;
+  --accent: #fbbf24;
+  --shadow-soft: 0 10px 40px -20px rgba(15, 23, 42, 0.25);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0b1220;
+    --foreground: #e2e8f0;
+    --card: #111827;
+    --card-foreground: #e2e8f0;
+    --muted: #1e293b;
+    --muted-foreground: #94a3b8;
+    --border: #1e293b;
+    --primary: #2dd4bf;
+    --primary-foreground: #042f2e;
+    --secondary: #0f172a;
+    --secondary-foreground: #e2e8f0;
+    --ring: #5eead4;
+    --accent: #fbbf24;
+    --shadow-soft: 0 10px 40px -20px rgba(0, 0, 0, 0.6);
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: radial-gradient(1200px 600px at 10% -10%, rgba(45, 212, 191, 0.18), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgba(251, 191, 36, 0.12), transparent 55%), var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  min-height: 100%;
+}
+
+::selection {
+  background: rgba(45, 212, 191, 0.35);
+}
+
+/* 교안 인쇄: 헤더/푸터/도구줄 숨김 */
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+  }
+  main {
+    padding: 0 !important;
+  }
+}

@@ -1,0 +1,52 @@
+// EduPulse — 교육 운영 도구 (Vercel 등 서버리스는 PostgreSQL 권장)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Course {
+  id          String   @id @default(cuid())
+  title       String
+  description String   @default("")
+  audience    String   @default("LEARNER") // INSTRUCTOR | LEARNER | OPERATOR
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  lessons   Lesson[]
+  knowledge KnowledgeChunk[]
+
+  @@index([audience])
+  @@index([updatedAt])
+}
+
+model Lesson {
+  id        String   @id @default(cuid())
+  courseId  String
+  title     String
+  content   String   @default("")
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@index([courseId, sortOrder])
+}
+
+model KnowledgeChunk {
+  id          String   @id @default(cuid())
+  courseId    String
+  title       String
+  body        String
+  sourceLabel String   @default("")
+  createdAt   DateTime @default(now())
+
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@index([courseId])
+}
